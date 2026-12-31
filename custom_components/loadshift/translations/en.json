@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect LoadShift",
+        "description": "In LoadShift, open your home's Settings tab, find Home Assistant and create a token. Paste it here.",
+        "data": {
+          "token": "Token",
+          "url": "LoadShift address"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New LoadShift token",
+        "description": "LoadShift no longer accepts this token. Create a new one on your home's Settings tab and paste it here.",
+        "data": {
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "LoadShift didn't accept that token. Check you copied all of it, or create a new one.",
+      "cannot_connect": "Couldn't reach LoadShift. Check the address and try again.",
+      "no_plant": "That token doesn't belong to a home.",
+      "wrong_plant": "That token is for a different home."
+    },
+    "abort": {
+      "already_configured": "This home is already connected.",
+      "reauth_successful": "LoadShift is connected again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Battery level" },
+      "grid_import_power": { "name": "Grid import power" },
+      "grid_export_power": { "name": "Grid export power" },
+      "solar_power": { "name": "Solar power" },
+      "battery_charge_power": { "name": "Battery charge power" },
+      "battery_discharge_power": { "name": "Battery discharge power" },
+      "import_price": { "name": "Import price" },
+      "export_price": { "name": "Export price" },
+      "work_mode": {
+        "name": "Battery mode",
+        "state": {
+          "import": "Charging from the grid",
+          "export": "Selling to the grid",
+          "self_use": "Powering home"
+        }
+      },
+      "work_mode_until": { "name": "Battery mode until" }
+    }
+  }
+}

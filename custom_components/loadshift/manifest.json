@@ -1,0 +1,13 @@
+{
+  "domain": "loadshift",
+  "name": "LoadShift",
+  "codeowners": ["@punkstar"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://loadshift.app/docs/apps/home-assistant",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://loadshift.app/contact",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -12,7 +12,7 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import PERCENTAGE, UnitOfPower
+from homeassistant.const import PERCENTAGE, UnitOfEnergy, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -29,6 +29,17 @@ def _now(data: LiveData) -> dict[str, Any]:
 
 def _pounds(pence: float | None) -> float | None:
     return None if pence is None else round(pence / 100, 4)
+
+
+def _battery_level(data: LiveData) -> float | None:
+    # Both are the usable level (APP-12); live power is the fresher one. 0% is a
+    # real reading, so only a missing one falls back.
+    level = data.power.get("battery_percentage")
+    return level if level is not None else _now(data).get("battery_percentage")
+
+
+def _kwh(wh: float | None) -> float | None:
+    return None if wh is None else round(wh / 1000, 2)
 
 
 def _time(value: str | None):
@@ -63,7 +74,16 @@ SENSORS: tuple[LoadShiftSensorDescription, ...] = (
         device_class=SensorDeviceClass.BATTERY,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
-        value=lambda data: data.power.get("battery_percentage") or _now(data).get("battery_percentage"),
+        value=_battery_level,
+    ),
+    LoadShiftSensorDescription(
+        # The usable capacity, for the Energy dashboard's battery settings.
+        key="battery_capacity",
+        translation_key="battery_capacity",
+        device_class=SensorDeviceClass.ENERGY_STORAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        value=lambda data: _kwh(data.overview.get("battery_capacity_wh")),
     ),
     _power("grid_import_power", "grid_import_w"),
     _power("grid_export_power", "grid_export_w"),

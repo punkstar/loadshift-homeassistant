@@ -26,6 +26,7 @@ def overview() -> dict[str, Any]:
     return {
         "id": PLANT_ID,
         "name": "Test House",
+        "battery_capacity_wh": 10368.0,
         "now": {
             "work_mode": "export",
             "work_mode_until": "2026-06-10T18:00:00Z",
@@ -71,15 +72,20 @@ def config_entry() -> MockConfigEntry:
     )
 
 
-@pytest.fixture
-def loadshift_api(aioclient_mock):
-    """The plant's endpoints; energy statistics answer with no readings."""
+def register(aioclient_mock, live: dict[str, Any] | None = None):
+    """Answer the plant's endpoints; energy statistics answer with no readings."""
     aioclient_mock.get(f"{URL}/api/v1/plants", json={"plants": [{"id": PLANT_ID, "name": "Test House"}]})
     aioclient_mock.get(f"{URL}/api/v1/plants/{PLANT_ID}/schedule", json=schedule())
-    aioclient_mock.get(f"{URL}/api/v1/plants/{PLANT_ID}/live_power", json=live_power())
+    aioclient_mock.get(f"{URL}/api/v1/plants/{PLANT_ID}/live_power", json=live or live_power())
     aioclient_mock.get(
         re.compile(rf"{re.escape(URL)}/api/v1/plants/{PLANT_ID}/energy_statistics.*"),
         json={"plant_id": PLANT_ID, "history_starts_at": None, "hours": []},
     )
     aioclient_mock.get(f"{URL}/api/v1/plants/{PLANT_ID}", json=overview())
     return aioclient_mock
+
+
+@pytest.fixture
+def loadshift_api(aioclient_mock):
+    """The plant's endpoints."""
+    return register(aioclient_mock)

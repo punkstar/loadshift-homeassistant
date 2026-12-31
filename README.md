@@ -9,7 +9,7 @@ The full guide is at [loadshift.app/docs/apps/home-assistant](https://loadshift.
 1. In LoadShift, open your home's **Settings** tab, find **Home Assistant** and create a token.
 2. In HACS, add this repository as a custom repository of type **Integration**, download **LoadShift** and restart Home Assistant.
 3. Add the **LoadShift** integration under **Settings → Devices & services** and paste the token.
-4. In **Settings → Dashboards → Energy**, pick the `loadshift:` statistics.
+4. In **Settings → Dashboards → Energy**, fill in each section as the guide's [Setting up the Energy dashboard](https://loadshift.app/docs/apps/home-assistant#setting-up-the-energy-dashboard) lists.
 
 ## How it works
 
